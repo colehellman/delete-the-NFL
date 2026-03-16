@@ -1,6 +1,10 @@
 /* global globalThis, chrome, document, NodeFilter, MutationObserver */
 const DeleteTheNFL = globalThis.DeleteTheNFL || (globalThis.DeleteTheNFL = {});
 
+// Note on iframe support: this content script runs inside iframes automatically
+// because the manifest declares "all_frames": true on the content_scripts entry.
+// No additional iframe-specific logic is needed here.
+
 (function () {
   // Tags whose text content should never be scanned
   const SKIP_TAGS = new Set(['script', 'style', 'noscript', 'textarea', 'input']);
@@ -13,6 +17,27 @@ const DeleteTheNFL = globalThis.DeleteTheNFL || (globalThis.DeleteTheNFL = {});
   // ---------------------------------------------------------------------------
   // Helpers
   // ---------------------------------------------------------------------------
+
+  /**
+   * Returns true if the element (or any ancestor) is already invisible via
+   * inline style. We check only inline styles to avoid a costly
+   * getComputedStyle call on every node during the tree walk.
+   * @param {Element} el
+   * @returns {boolean}
+   */
+  function _isInlineHidden(el) {
+    let current = el;
+    while (current) {
+      const style = current.style;
+      if (style) {
+        if (style.display === 'none' || style.visibility === 'hidden') {
+          return true;
+        }
+      }
+      current = current.parentElement;
+    }
+    return false;
+  }
 
   /**
    * Returns true if the given node is inside a tag we should skip.
@@ -44,10 +69,18 @@ const DeleteTheNFL = globalThis.DeleteTheNFL || (globalThis.DeleteTheNFL = {});
         if (_inSkippedTag(node)) {
           return NodeFilter.FILTER_REJECT;
         }
-        // Skip nodes whose nearest element ancestor is already scanned
+        // Skip very short text nodes — too brief to contain a meaningful keyword
+        if (node.nodeValue.length < 2) {
+          return NodeFilter.FILTER_SKIP;
+        }
         const parent = node.parentElement;
+        // Skip nodes whose nearest element ancestor is already scanned
         if (parent && parent.dataset && parent.dataset.dtflScanned === 'true') {
           return NodeFilter.FILTER_REJECT;
+        }
+        // Skip nodes inside elements that are already hidden (inline style)
+        if (parent && _isInlineHidden(parent)) {
+          return NodeFilter.FILTER_SKIP;
         }
         return NodeFilter.FILTER_ACCEPT;
       },
