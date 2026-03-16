@@ -1,5 +1,5 @@
-/* global window, chrome */
-const DeleteTheNFL = window.DeleteTheNFL || (window.DeleteTheNFL = {});
+/* global globalThis, chrome */
+const DeleteTheNFL = globalThis.DeleteTheNFL || (globalThis.DeleteTheNFL = {});
 
 /**
  * Storage layer for Delete the NFL.

@@ -1,5 +1,5 @@
-/* global window */
-const DeleteTheNFL = window.DeleteTheNFL || (window.DeleteTheNFL = {});
+/* global globalThis */
+const DeleteTheNFL = globalThis.DeleteTheNFL || (globalThis.DeleteTheNFL = {});
 
 const NFL_DEFAULT_PROFILE = {
   id: 'nfl',

@@ -1,5 +1,5 @@
-/* global window, document */
-const DeleteTheNFL = window.DeleteTheNFL || (window.DeleteTheNFL = {});
+/* global globalThis, window, document */
+const DeleteTheNFL = globalThis.DeleteTheNFL || (globalThis.DeleteTheNFL = {});
 
 const STYLE_ELEMENT_ID = 'dtfl-css-rules';
 

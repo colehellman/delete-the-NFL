@@ -1,5 +1,5 @@
-/* global window */
-const DeleteTheNFL = window.DeleteTheNFL || (window.DeleteTheNFL = {});
+/* global globalThis */
+const DeleteTheNFL = globalThis.DeleteTheNFL || (globalThis.DeleteTheNFL = {});
 
 /**
  * Find the nearest meaningful ancestor of an element.

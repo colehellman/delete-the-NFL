@@ -1,5 +1,5 @@
-/* global window, chrome, document, NodeFilter, MutationObserver */
-const DeleteTheNFL = window.DeleteTheNFL || (window.DeleteTheNFL = {});
+/* global globalThis, chrome, document, NodeFilter, MutationObserver */
+const DeleteTheNFL = globalThis.DeleteTheNFL || (globalThis.DeleteTheNFL = {});
 
 (function () {
   // Tags whose text content should never be scanned
@@ -261,3 +261,12 @@ const DeleteTheNFL = window.DeleteTheNFL || (window.DeleteTheNFL = {});
 
 // Auto-initialize when content script loads
 DeleteTheNFL.scanner.init();
+
+// Listen for profile changes broadcast from the background service worker.
+// When profiles are updated, re-inject CSS rules and rescan the page.
+chrome.runtime.onMessage.addListener((message) => {
+  if (message.type === 'PROFILES_CHANGED') {
+    DeleteTheNFL.cssInjector.reinject();
+    DeleteTheNFL.scanner.rescan();
+  }
+});
