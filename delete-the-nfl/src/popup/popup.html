@@ -7,7 +7,23 @@
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-  <!-- TODO: Implement popup UI -->
+  <header class="header">
+    <span class="header-title">Delete the NFL</span>
+  </header>
+
+  <main class="main">
+    <div id="profile-list" class="profile-list">
+      <!-- Profile rows rendered by popup.js -->
+    </div>
+  </main>
+
+  <footer class="footer">
+    <a id="options-link" href="#" class="options-link">Manage Profiles</a>
+  </footer>
+
+  <script src="../shared/constants.js"></script>
+  <script src="../profiles/defaults.js"></script>
+  <script src="../shared/storage.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>
