@@ -1,13 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Delete the NFL — Options</title>
+  <title>Delete the NFL — Settings</title>
   <link rel="stylesheet" href="options.css">
 </head>
 <body>
-  <!-- TODO: Implement options UI -->
+  <header class="site-header">
+    <h1 class="site-title">Delete the NFL</h1>
+    <p class="site-subtitle">Manage your content filter profiles</p>
+  </header>
+
+  <main class="layout">
+    <aside id="profile-list" class="profile-sidebar">
+      <!-- Profile list rendered by options.js -->
+    </aside>
+
+    <section id="profile-editor" class="profile-editor">
+      <!-- Selected profile editor rendered by options.js -->
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <button id="btn-import" class="btn btn-secondary">Import</button>
+    <button id="btn-export" class="btn btn-secondary">Export</button>
+    <button id="btn-reset" class="btn btn-danger-outline">Reset to Defaults</button>
+    <input type="file" id="import-file" accept=".json" hidden>
+  </footer>
+
+  <script src="../shared/constants.js"></script>
+  <script src="../profiles/defaults.js"></script>
+  <script src="../shared/storage.js"></script>
   <script src="options.js"></script>
 </body>
 </html>
